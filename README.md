@@ -16,6 +16,8 @@ See my version : https://github.com/night-0909/youtube-comment-downloader<br />
 See my versions : https://github.com/night-0909/chat-downloader<br />
 - I use youtube-community-tab (https://github.com/HoloArchivists/youtube-community-tab) and made some edits.<br />
 See my version : https://github.com/night-0909/youtube-community-tab<br />
+- I use autoindent (https://github.com/ANoneTypeOn/autoindent) and made some small edits.<br />
+See my version : https://github.com/night-0909/autoindent<br />
 
 chat.py, chat-one.py and community.py accept cookies from Youtube account.<br />
 You'll have better results if you use cookies : bypass bot detection, rate limits, access to members-only content, login required content.<br />

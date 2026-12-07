@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 import sys
 import requests, json
 from urllib3.util.retry import Retry
+from autoindent import Indent
 from zoneinfo import ZoneInfo
 
 class Program():
@@ -21,6 +22,7 @@ class Program():
         self.loggingfile = None
         self.resultfile = None
         self.sessionGoogleApis = None
+        self.indentReply = 4
         
         self.start()
         
@@ -179,7 +181,7 @@ class Program():
             self.writeresult(f"Type : {videotype} (total : {num_videosList})")
             self.writeresult("\n\n")
 
-            # Get additional infos of video, 50 at once to optimize quota
+            # Get additional infos of videos, 50 at once to optimize quota
 
             # Create a new dict videosWithInfosList that will store videoId as key, and scrapetube and youtube data api values as value
             videosWithInfosList = {}
@@ -433,8 +435,13 @@ class Program():
                                     soup = BeautifulSoup(text, "html.parser")
                                     textComment = soup.get_text()
 
-                                    print(publish_dateString + update_dateString + " " + author + " (" + channelId + ")" + " : " + textComment)
-                                    self.writeresult(publish_dateString + update_dateString + " " + author + " (" + channelId + ")" + " : " + textComment)
+                                    lineComment = publish_dateString + update_dateString + " " + author + " (" + channelId + ")" + " : " + textComment
+                                    print(lineComment)
+                                    # Indent each reply to be sure to visually identify replies to comment.
+                                    # Because replies number can't be different from displayed replies (eg blocked user).
+                                    indent_line = Indent()
+                                    indent_line.add(lineComment, self.indentReply)
+                                    self.writeresult(str(indent_line))
                                     self.writeresult("\n")
                                     lastParentReplies = idComment
                                     

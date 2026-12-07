@@ -6,6 +6,7 @@ import requests, requests_cache, json, sys, os
 from http.cookiejar import MozillaCookieJar
 from datetime import datetime
 import dateparser
+from autoindent import Indent
 from zoneinfo import ZoneInfo
 
 class Program():
@@ -20,6 +21,7 @@ class Program():
         self.dateFormats = dateFormats
         self.loggingfile = None
         self.resultfile = None
+        self.indentReply = 4
         
         self.start()
         
@@ -273,9 +275,14 @@ class Program():
                         for reply in comment['repliesList']:
                             date = datetime.fromtimestamp(reply['time_parsed'])
                             date = date.astimezone(self.tzinfo)
-                            print(date.strftime(self.dateFormats['dateString']))
-                            print(reply['text'] + "\n")
-                            self.writeresult(date.strftime(self.dateFormats['dateString']) + " " + reply['author'] + " (" + reply['channel'] + ")" + ": " + reply['text'])
+
+                            lineComment = date.strftime(self.dateFormats['dateString']) + " " + reply['author'] + " (" + reply['channel'] + ")" + ": " + reply['text']
+                            print(lineComment)
+                            # Indent each reply to be sure to visually identify replies to comment.
+                            # Because replies number can't be different from displayed replies (eg blocked user).
+                            indent_line = Indent()
+                            indent_line.add(lineComment, self.indentReply)
+                            self.writeresult(str(indent_line))
                             self.writeresult("\n")
 
                         self.writeresult("\n")
