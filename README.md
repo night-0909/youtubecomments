@@ -4,6 +4,7 @@ Extract comments and chat messages of a Youtube channel (videos, shorts, streams
 chat.py : extract chat messages of all ended streams and Premiere videos of a Youtube channel.<br />
 chat-one.py : same as chat.py but for one specific video<br />
 comment_APIV3.py : extract comments of videos (type : streams/videos/shorts) of a Youtube channel.<br />
+comment_list_APIV3.py : extract comments of a list of videos ids.<br />
 comment-one_APIV3.py : extract comments of one video.<br />
 community.py : extract Posts tab (posts + comments) of a Youtube channel.<br />
 
