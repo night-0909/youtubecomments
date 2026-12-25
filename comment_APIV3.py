@@ -170,6 +170,7 @@ class Program():
             try:
                 videos = scrapetube.get_channel(channel_id=self.idchannel, content_type=videotype, cookies=self.session_params["cookies"], sort_by="newest")
                 videosList = list(videos)
+                print(videosList)
             except Exception as e:
                 print(f"[×] Error scrapetube getting {videotype} : {e}")
                 self.writelog(f"[×] Error scrapetube getting {videotype} : {e}")
@@ -235,7 +236,7 @@ class Program():
                     self.writelog(f"[×] idVideo={idVideo} video not found")
                     continue
                 
-                self.writeresult(url)
+                self.writeresult(f"videoURL : {url}")
                 
                 lastParentReplies = 0
                 idComment = 0
@@ -515,10 +516,15 @@ class Program():
                                         soup = BeautifulSoup(text, "html.parser")
                                         textComment = soup.get_text()
 
-                                        print(publish_dateString + update_dateString + " " + author + " (" + channelId + ")" + " : " + textComment)
-                                        self.writeresult(publish_dateString + update_dateString + " " + author + " (" + channelId + ")" + " : " + textComment)
-                                        lastParentReplies = idComment
+                                        lineComment = publish_dateString + update_dateString + " " + author + " (" + channelId + ")" + " : " + textComment
+                                        print(lineComment)
+                                        # Indent each reply to be sure to visually identify replies to comment.
+                                        # Because replies number can't be different from displayed replies (eg blocked user).
+                                        indent_line = Indent()
+                                        indent_line.add(lineComment, self.indentReply)
+                                        self.writeresult(str(indent_line))
                                         self.writeresult("\n")
+                                        lastParentReplies = idComment
 
                                     # Get continue token
                                     if "nextPageToken" in replies_json:

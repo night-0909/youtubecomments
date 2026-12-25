@@ -1,6 +1,5 @@
 # -*- encoding: utf-8 -*-
 
-import scrapetube
 from datetime import datetime
 import dateutil.parser
 from bs4 import BeautifulSoup
@@ -199,7 +198,7 @@ class Program():
                 self.writelog(f"[×] idVideo={idVideo} video not found")
                 continue
             
-            self.writeresult(url)
+            self.writeresult(f"videoURL : {url}")
             
             lastParentReplies = 0
             idComment = 0
@@ -480,10 +479,15 @@ class Program():
                                     soup = BeautifulSoup(text, "html.parser")
                                     textComment = soup.get_text()
 
-                                    print(publish_dateString + update_dateString + " " + author + " (" + channelId + ")" + " : " + textComment)
-                                    self.writeresult(publish_dateString + update_dateString + " " + author + " (" + channelId + ")" + " : " + textComment)
-                                    lastParentReplies = idComment
+                                    lineComment = publish_dateString + update_dateString + " " + author + " (" + channelId + ")" + " : " + textComment
+                                    print(lineComment)
+                                    # Indent each reply to be sure to visually identify replies to comment.
+                                    # Because replies number can't be different from displayed replies (eg blocked user).
+                                    indent_line = Indent()
+                                    indent_line.add(lineComment, self.indentReply)
+                                    self.writeresult(str(indent_line))
                                     self.writeresult("\n")
+                                    lastParentReplies = idComment
 
                                 # Get continue token
                                 if "nextPageToken" in replies_json:
